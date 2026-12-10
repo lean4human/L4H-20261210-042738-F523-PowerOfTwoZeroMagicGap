@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042738-F523-PowerOfTwoZeroMagicGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every integer $m\\ge 2$ there is a complex-linear isometry $V:\\mathbb{C}^3\\to\\mathbb{C}^{2^m}$ whose average stabilizer entropy gap is exactly zero, $\\Delta M(V)=0$. Equivalently, the image of $V$ is a three-dimensional subspace with zero average magic gap for the single-qudit Weyl–Heisenberg structure.",
+          "title": "Three-dimensional zero-magic-gap subspaces in power-of-two qudit dimensions",
+          "value": "An exact result in every power-of-two dimension establishes when a qutrit can be embedded into this family of larger single qudits with zero additional linear stabilizer entropy on average."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $m\\ge 2$，存在复线性等距嵌入 $V:\\mathbb{C}^3\\to\\mathbb{C}^{2^m}$，使平均稳定子熵差恰为零，即 $\\Delta M(V)=0$。等价地，$V$ 的像在单 qudit 的 Weyl–Heisenberg 结构下是一个三维零平均魔性差子空间。",
+          "title": "二的幂维单 qudit 中的三维零魔性差子空间",
+          "value": "这一全维数结论确立了三能级态可以嵌入任意维数至少为四的二的幂维单 qudit，且平均而言不会增加线性稳定子熵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Simone Cepollaro",
+          "Gianluca Cuffaro",
+          "Matthew B. Weiss",
+          "Stefano Cusumano",
+          "Alioscia Hamma",
+          "Seth Lloyd"
+        ],
+        "locator": "§V.A, p. 14, paragraph following the description of BFGS optimization, and §IX, p. 24, paragraph beginning “Some numerical data still reveal unexpected patterns”.",
+        "path": "README.md",
+        "prior_credit": "Cepollaro, Cuffaro, Weiss, Cusumano, Hamma and Lloyd reported the single-qudit numerical pattern and asked for its theoretical explanation. The TrureTuring result cited here proves exact existence for every power-of-two dimension at least four.",
+        "revision": "868240a3ba4318235ad539634194b0a57759cf84",
+        "sha256": "60709b9b903a6d2edb90fd40a9e9a93b3d667dbf2f37db9f80b5eb5c86c740f2"
+      },
+      "state": "preparing",
+      "target_digest": "4713fc0dd3fd5175f64c1a1673132691c0f39e873283650c6ca32a2b59c03df6"
+    }
+  }
 }
