@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first admissible exponent m = 2 gives dimension four. At m = 0 or 1 the ambient dimension is below three.",
+      "clause": "paper-observation",
+      "conclusion": "The target concludes existence of an isometric V with cepollaroGapASE V = 0, which is the exact zero ASE statement reported in the source.",
+      "definitions": "The target names the single-qudit average gap through cepollaroGapASE and uses the same dimension-dependent Weyl operators cited by the paper.",
+      "dependencies": "The pinned result has the same quantified claim, and the solution reduces the named target definitions to their counterparts at the pinned revision.",
+      "hypotheses": "The target keeps the single-qudit setting and adds the necessary lower bound m ≥ 2 so that an isometric three-dimensional subspace can exist.",
+      "nonvacuity": "The fixed result supplies liftV for each exponent and separately proves the identity and zero-gap conjuncts, so the existential claim is witnessed.",
+      "quantifiers": "The paper’s power-of-two observation is formalized as ∀ m : ℕ, 2 ≤ m → ∃ V, preserving the valid three-dimensional ambient range.",
+      "scope_and_credit": "The paper authors receive source credit for the numerical open observation, while the TrureTuring contributors receive prior-solution credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound excludes dimensions below three and no extra divisibility or positivity assumption is inserted into the proposition.",
+      "clause": "embedding-domain",
+      "conclusion": "The existence conclusion includes both the isometry equation and exact zero gap, retaining both obligations from the frozen target.",
+      "definitions": "V is represented by Matrix (ZMod (2 ^ m)) (Fin 3) ℂ, and Vᴴ * V = 1 is the matrix form of a complex-linear isometry from C^3.",
+      "dependencies": "The frozen Target expresses the column isometry using complex matrix multiplication and conjugate transpose from Mathlib.",
+      "hypotheses": "The target’s only exponent hypothesis is 2 ≤ m, which is sufficient for the stated ambient dimension and agrees with the frozen README.",
+      "nonvacuity": "The upstream construction uses a four-dimensional base matrix and a lift, so the isometry obligation is witnessed at m = 2 and transported to larger exponents.",
+      "quantifiers": "The source defines an embedding of a dS-dimensional system into a dB-dimensional larger space, and the target fixes dS = 3 and dB = 2^m for every allowed m.",
+      "scope_and_credit": "This is the formal embedding condition supplied by the frozen registration, while the paper supplies the surrounding embedding framework and terminology.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The representatives 0 through d−1 match .val. For even d, the (II.8) change of representative gives a unit phase that cancels in the displacement and adjoint pairs in Q.",
+      "clause": "weyl-displacement",
+      "conclusion": "The displacement acts by a positive cyclic shift, with the clock factor on the input coordinate. Its alternating tensor product contributes to Q.",
+      "definitions": "cepollaroGapRoot is exp(2πi/d), cepollaroGapTau is −exp(πi/d), and the matrix entries implement the shift, phase, and tau factor from Eq. (II.4).",
+      "dependencies": "The Solution.lean lemmas cepollaroGapRoot_eq and cepollaroGapDisplacement_eq cite the fixed WindowRegister and Weyl displacement declarations at the pinned revision.",
+      "hypotheses": "The Q definition carries NeZero d, and the claim only invokes d = 3 or d = 2^m with m ≥ 2, so all denominators have the required nonzero instances.",
+      "nonvacuity": "Both the intrinsic dimension three and every allowed ambient dimension give nonempty cyclic index types for the Weyl average.",
+      "quantifiers": "The displacement and Q definitions are parameterized by each positive dimension d and sum over the two ZMod d indices as in the frozen formalization.",
+      "scope_and_credit": "The paper’s single-qudit Weyl–Heisenberg convention is the source of these definitions, while the fixed TrureTuring declarations provide the formal implementation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The intrinsic Q term uses the cyclic basis ZMod 3. The two copies of the fourth-moment formula use ZMod 3 and Fin 3 respectively, each of cardinality three.",
+      "clause": "haar-gap-formulas",
+      "conclusion": "The equality cepollaroGapASE V = 0 is exactly ΔM(V) = 0 after the target’s named definitions are unfolded.",
+      "definitions": "cepollaroGapA4 uses the binomial normalization and 1/24 permutation sum from Eqs. (III.8)–(III.9), and cepollaroGapASE has the source’s extrinsic-minus-intrinsic direction.",
+      "dependencies": "The fixed declaration’s aseGap, Q, A4, and result are all at revision 60e05b8f00446405fcf3d4251896a4c004852ef7 and the solution imports that revision.",
+      "hypotheses": "The fourth tensor products have the same row and column index spaces as the source embedding, and the adjoint factor appears on the right of the extrinsic trace.",
+      "nonvacuity": "The fourth moment has normalization 1/(24 times 15) on the qutrit domain. The cited result supplies the witness attaining exact zero.",
+      "quantifiers": "The target uses the fixed qutrit intrinsic term and the ambient d = 2^m extrinsic term for every quantified m, preserving the source’s average over pure states.",
+      "scope_and_credit": "The source equations receive attribution to the paper, while the exact symbolic proof and its declaration are cited as a prior formal solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first exponent m = 2 the witness has four rows and three columns and still carries both equalities.",
+      "clause": "frozen-obligation",
+      "conclusion": "The first conjunct is Vᴴ * V = 1 and the second is the exact scalar equality cepollaroGapASE V = 0 for that isometry.",
+      "definitions": "The isometry equation uses the adjoint of a complex 2^m by 3 matrix and the identity on the three-dimensional domain.",
+      "dependencies": "The frozen Target bytes match the candidate and the citation file pins the full TrureTuring SHA on its first line.",
+      "hypotheses": "The frozen assumptions give a complex isometry, both single-qudit conventions and averaging over pure qutrit states with Haar measure.",
+      "nonvacuity": "The pinned result supplies a matrix for each admissible exponent and establishes both conjuncts in its claim.",
+      "quantifiers": "For each admissible natural exponent the same existential witness V appears in both the isometry and the zero-gap equalities.",
+      "scope_and_credit": "The registered statement records the authors’ numerical observation as open in v1 and credits the pinned TrureTuring theorem for its formal resolution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bc4b0af1d58620e25d1235829ef7510eeffcc9b9f6ba4c2af5d35591e93fb8b5",
+  "repository": "lean4human/L4H-20261210-042738-F523-PowerOfTwoZeroMagicGap",
+  "reviewer_operation": "site-review-364IYx0ZYD-Yewzu869KjzPxBPItDJXQYA9xnjAi4vs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Sections V.A, V.B and IX identify the open single-qudit observation. The manuscript preserves its full admissible power-of-two range and three-dimensional zero-gap witness. Sections II.A and III supply the shift, clock, phase, fourth moment and sign of the Haar-averaged gap. Each frozen manuscript excerpt and its Lean fragment was anchored by exact text. The bilingual publication fields, pinned proof and related open questions were checked against those coordinates.",
+  "source_digest": "60709b9b903a6d2edb90fd40a9e9a93b3d667dbf2f37db9f80b5eb5c86c740f2",
+  "target_id": "proposition"
+}
