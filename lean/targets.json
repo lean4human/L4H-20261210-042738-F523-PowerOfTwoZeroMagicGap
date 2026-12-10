@@ -24,6 +24,30 @@
           "value": "这一全维数结论确立了三能级态可以嵌入任意维数至少为四的二的幂维单 qudit，且平均而言不会增加线性稳定子熵。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bound includes dimension four, the first power of two admitting a three-dimensional isometry. The powers 2^0 and 2^1 have dimensions one and two.",
+        "correspondence": {
+          "conclusion": "The target conclusion is exact vanishing of the average extrinsic-minus-intrinsic stabilizer entropy gap for the embedded qutrit.",
+          "correspondence": "The fixed claim at lines 132–134 and result at lines 849–858 have the same quantified domain, isometry condition, gap definition, and zero conclusion.",
+          "definitions": "The review compares the paper Weyl displacement, Q average, symmetric fourth moment, and gap formulas with every corresponding frozen Target definition.",
+          "hypotheses": "The target quantifies natural m with 2 ≤ m, sets the ambient dimension to 2^m, and requires the matrix isometry VᴴV = 1.",
+          "reviewer": "site-review-364IYx0ZYD-Yewzu869KjzPxBPItDJXQYA9xnjAi4vs",
+          "scope": "The registered claim concerns a single ambient qudit and a three-dimensional intrinsic qudit in every admissible power-of-two ambient dimension.",
+          "source_statement": "The paper’s cited sentence reports existence of a three-dimensional zero ASE subspace whenever the single-qudit global dimension is a power of two."
+        },
+        "dependencies": "The solution imports the frozen Target and the exact TrureTuring revision 60e05b8f00446405fcf3d4251896a4c004852ef7, then identifies each target definition with the fixed declaration before applying result.",
+        "domains": "The matrix has rows indexed by ZMod (2^m) and columns indexed by Fin 3, matching a complex map from C^3 into C^(2^m); all Q and A4 products use compatible fourth tensor index types.",
+        "evidence": {
+          "audit_sha256": "a67a30741ce499042d5f469cceefb313088663552345f9343bde2fbd7c65b3d4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bc4b0af1d58620e25d1235829ef7510eeffcc9b9f6ba4c2af5d35591e93fb8b5"
+        },
+        "nonvacuity": "The pinned result constructs an explicit lifted matrix for every allowed exponent, proves its adjoint product is the identity, and proves the corresponding aseGap is zero.",
+        "preparer": "site-publication-868240a3ba4318235ad539634194b0a57759cf84",
+        "reviewer": "site-review-364IYx0ZYD-Yewzu869KjzPxBPItDJXQYA9xnjAi4vs",
+        "source_sha256": "60709b9b903a6d2edb90fd40a9e9a93b3d667dbf2f37db9f80b5eb5c86c740f2",
+        "target_digest": "4713fc0dd3fd5175f64c1a1673132691c0f39e873283650c6ca32a2b59c03df6"
+      },
       "source": {
         "authors": [
           "Simone Cepollaro",
@@ -39,7 +63,7 @@
         "revision": "868240a3ba4318235ad539634194b0a57759cf84",
         "sha256": "60709b9b903a6d2edb90fd40a9e9a93b3d667dbf2f37db9f80b5eb5c86c740f2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4713fc0dd3fd5175f64c1a1673132691c0f39e873283650c6ca32a2b59c03df6"
     }
   }
