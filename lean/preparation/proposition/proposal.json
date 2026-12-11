@@ -1,0 +1,104 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every integer $m\\ge 2$ there is a complex-linear isometry $V:\\mathbb{C}^3\\to\\mathbb{C}^{2^m}$ whose average stabilizer entropy gap is exactly zero, $\\Delta M(V)=0$.",
+      "id": "paper-observation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m → ∃ V : Matrix (ZMod (2 ^ m)) (Fin 3) ℂ,\n    Vᴴ * V = 1 ∧ cepollaroGapASE V = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a complex-linear isometry $V:\\mathbb{C}^3\\to\\mathbb{C}^{2^m}$",
+      "id": "embedding-domain",
+      "lean_fragment": "∃ V : Matrix (ZMod (2 ^ m)) (Fin 3) ℂ,\n    Vᴴ * V = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the single-qudit Weyl–Heisenberg operators in both dimensions $3$ and $d_B=2^m$. In the cyclic basis indexed by $\\mathbb{Z}/d\\mathbb{Z}$, let $X_d|k\\rangle=|k+1\\bmod d\\rangle$, $Z_d|k\\rangle=e^{2\\pi i k/d}|k\\rangle$, and $\\tau_d=-e^{\\pi i/d}$. Take the representatives $0,\\ldots,d-1$ in the displacement formula",
+      "id": "weyl-displacement",
+      "lean_fragment": "noncomputable def cepollaroGapRoot (d : ℕ) : ℂ :=\n  Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ))\n\nnoncomputable def cepollaroGapTau (d : ℕ) : ℂ :=\n  -Complex.exp ((Real.pi : ℂ) * Complex.I / (d : ℂ))\n\n/-- Entries of the single-qudit displacement from Eq. (II.4). -/\nnoncomputable def cepollaroGapDisplacement (d : ℕ) (a : ZMod d × ZMod d) :\n    Matrix (ZMod d) (ZMod d) ℂ :=\n  fun x y => cepollaroGapTau d ^ (a.1.val * a.2.val) *\n    (if x.val = (y.val + a.1.val) % d then cepollaroGapRoot d ^ (a.2.val * y.val) else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nD_a^{(d)}&=\\tau_d^{a_1a_2}X_d^{a_1}Z_d^{a_2}, \\qquad\nQ_d=\\frac{1}{d^2}\\sum_{a\\in(\\mathbb{Z}/d\\mathbb{Z})^2}\n  (D_a^{(d)}\\otimes (D_a^{(d)})^\\dagger)^{\\otimes 2},\\\\\nA_{4,d}&=\\frac{1}{24\\binom{d+3}{4}}\\sum_{\\sigma\\in S_4}T_\\sigma,\\\\\n\\Delta M(V)&=3\\operatorname{Tr}(Q_3A_{4,3})-\n  d_B\\operatorname{Tr}\\!\\left(Q_{d_B}V^{\\otimes4}A_{4,3}(V^\\dagger)^{\\otimes4}\\right).\n\\end{aligned}\n$$",
+      "id": "haar-gap-formulas",
+      "lean_fragment": "noncomputable def cepollaroGapProduct4 {P R : Type} (A : Fin 4 → Matrix P R ℂ) :\n    Matrix (Fin 4 → P) (Fin 4 → R) ℂ :=\n  fun x y => ∏ i : Fin 4, A i (x i) (y i)\n\nnoncomputable def cepollaroGapPower4 {P R : Type} (V : Matrix P R ℂ) :\n    Matrix (Fin 4 → P) (Fin 4 → R) ℂ :=\n  cepollaroGapProduct4 (fun _ => V)\n\nnoncomputable def cepollaroGapAlt {H : Type} (D : Matrix H H ℂ) :\n    Matrix (Fin 4 → H) (Fin 4 → H) ℂ :=\n  cepollaroGapProduct4 (![D, Dᴴ, D, Dᴴ] : Fin 4 → Matrix H H ℂ)\n\n/-- The Weyl operator average in Eq. (III.4). -/\nnoncomputable def cepollaroGapQ (d : ℕ) [NeZero d] :\n    Matrix (Fin 4 → ZMod d) (Fin 4 → ZMod d) ℂ :=\n  ((d : ℂ) ^ 2)⁻¹ • (∑ a : ZMod d × ZMod d, cepollaroGapAlt (cepollaroGapDisplacement d a))\n\nnoncomputable def cepollaroGapPerm (H : Type) (σ : Equiv.Perm (Fin 4)) :\n    Matrix (Fin 4 → H) (Fin 4 → H) ℂ := by\n  classical\n  exact Equiv.Perm.permMatrix ℂ (Equiv.arrowCongr σ.symm (Equiv.refl H))\n\n/-- The normalized fourth moment in Eqs. (III.8) and (III.9). -/\nnoncomputable def cepollaroGapA4 (H : Type) [Fintype H] :\n    Matrix (Fin 4 → H) (Fin 4 → H) ℂ :=\n  (Nat.choose (Fintype.card H + 3) 4 : ℂ)⁻¹ •\n    ((24 : ℂ)⁻¹ • (∑ σ : Equiv.Perm (Fin 4), cepollaroGapPerm H σ))\n\n/-- The average extrinsic minus intrinsic linear stabilizer entropy in Eq. (III.7). -/\nnoncomputable def cepollaroGapASE {d : ℕ} [NeZero d] (V : Matrix (ZMod d) (Fin 3) ℂ) : ℂ :=\n  3 * Matrix.trace (cepollaroGapQ 3 * cepollaroGapA4 (ZMod 3)) -\n    (d : ℂ) * Matrix.trace\n      (cepollaroGapQ d * cepollaroGapPower4 V * cepollaroGapA4 (Fin 3) * (cepollaroGapPower4 V)ᴴ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $V^\\dagger V=I_3$ for the isometry condition. The gap is the Haar average over pure qutrit states of the extrinsic minus intrinsic linear stabilizer entropy.",
+      "id": "frozen-obligation",
+      "lean_fragment": "Vᴴ * V = 1 ∧ cepollaroGapASE V = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-868240a3ba4318235ad539634194b0a57759cf84",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition makes the reported pattern precise for every natural exponent m with 2 ≤ m, using the stated Weyl–Heisenberg gap and an isometric qutrit embedding.",
+      "credit": "The open observation is attributed to Cepollaro, Cuffaro, Weiss, Cusumano, Hamma and Lloyd, while the exact proof is credited to the pinned TrureTuring declaration.",
+      "motivation": "The paper reports a recurring single-qudit zero magic-gap pattern in global dimensions that are powers of two and leaves its theoretical explanation open.",
+      "statement": "Prove that for every integer $m\\ge 2$ there is a complex-linear isometry $V:\\mathbb{C}^3\\to\\mathbb{C}^{2^m}$ whose average stabilizer entropy gap is exactly zero, $\\Delta M(V)=0$. Equivalently, the image of $V$ is a three-dimensional subspace with zero average magic gap for the single-qudit Weyl–Heisenberg structure.",
+      "title": "Three-dimensional zero-magic-gap subspaces in power-of-two qudit dimensions"
+    },
+    "zh": {
+      "contribution": "冻结命题将该现象精确化为每个满足 m ≥ 2 的自然数，并用所述 Weyl–Heisenberg 熵差和等距三能级嵌入表达。",
+      "credit": "开放现象归于 Cepollaro、Cuffaro、Weiss、Cusumano、Hamma 与 Lloyd，精确证明归于固定版本中的 TrureTuring 声明。",
+      "motivation": "论文报告了单 qudit 在全局维数为二的幂时反复出现三维零魔性差子空间，并把其理论解释列为开放方向。",
+      "statement": "证明对每个整数 $m\\ge 2$，存在复线性等距嵌入 $V:\\mathbb{C}^3\\to\\mathbb{C}^{2^m}$，使平均稳定子熵差恰为零，即 $\\Delta M(V)=0$。等价地，$V$ 的像在单 qudit 的 Weyl–Heisenberg 结构下是一个三维零平均魔性差子空间。",
+      "title": "二的幂维单 qudit 中的三维零魔性差子空间"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042738-F523-PowerOfTwoZeroMagicGap",
+  "review_scope": {
+    "boundary_cases": "The lower bound includes dimension four, the first power of two admitting a three-dimensional isometry. The powers 2^0 and 2^1 have dimensions one and two.",
+    "correspondence": {
+      "conclusion": "The target conclusion is exact vanishing of the average extrinsic-minus-intrinsic stabilizer entropy gap for the embedded qutrit.",
+      "correspondence": "The fixed claim at lines 132–134 and result at lines 849–858 have the same quantified domain, isometry condition, gap definition, and zero conclusion.",
+      "definitions": "The review compares the paper Weyl displacement, Q average, symmetric fourth moment, and gap formulas with every corresponding frozen Target definition.",
+      "hypotheses": "The target quantifies natural m with 2 ≤ m, sets the ambient dimension to 2^m, and requires the matrix isometry VᴴV = 1.",
+      "reviewer": "site-review-364IYx0ZYD-Yewzu869KjzPxBPItDJXQYA9xnjAi4vs",
+      "scope": "The registered claim concerns a single ambient qudit and a three-dimensional intrinsic qudit in every admissible power-of-two ambient dimension.",
+      "source_statement": "The paper’s cited sentence reports existence of a three-dimensional zero ASE subspace whenever the single-qudit global dimension is a power of two."
+    },
+    "dependencies": "The solution imports the frozen Target and the exact TrureTuring revision 60e05b8f00446405fcf3d4251896a4c004852ef7, then identifies each target definition with the fixed declaration before applying result.",
+    "domains": "The matrix has rows indexed by ZMod (2^m) and columns indexed by Fin 3, matching a complex map from C^3 into C^(2^m); all Q and A4 products use compatible fourth tensor index types.",
+    "nonvacuity": "The pinned result constructs an explicit lifted matrix for every allowed exponent, proves its adjoint product is the identity, and proves the corresponding aseGap is zero.",
+    "preparer": "site-publication-868240a3ba4318235ad539634194b0a57759cf84",
+    "reviewer": "site-review-364IYx0ZYD-Yewzu869KjzPxBPItDJXQYA9xnjAi4vs",
+    "source_sha256": "60709b9b903a6d2edb90fd40a9e9a93b3d667dbf2f37db9f80b5eb5c86c740f2",
+    "target_digest": "4713fc0dd3fd5175f64c1a1673132691c0f39e873283650c6ca32a2b59c03df6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Simone Cepollaro",
+      "Gianluca Cuffaro",
+      "Matthew B. Weiss",
+      "Stefano Cusumano",
+      "Alioscia Hamma",
+      "Seth Lloyd"
+    ],
+    "locator": "§V.A, p. 14, paragraph following the description of BFGS optimization, and §IX, p. 24, paragraph beginning “Some numerical data still reveal unexpected patterns”.",
+    "path": "README.md",
+    "prior_credit": "Cepollaro, Cuffaro, Weiss, Cusumano, Hamma and Lloyd reported the single-qudit numerical pattern and asked for its theoretical explanation. The TrureTuring result cited here proves exact existence for every power-of-two dimension at least four.",
+    "revision": "868240a3ba4318235ad539634194b0a57759cf84",
+    "sha256": "60709b9b903a6d2edb90fd40a9e9a93b3d667dbf2f37db9f80b5eb5c86c740f2"
+  },
+  "source_digest": "60709b9b903a6d2edb90fd40a9e9a93b3d667dbf2f37db9f80b5eb5c86c740f2",
+  "sources": {
+    "README.md": {
+      "sha256": "60709b9b903a6d2edb90fd40a9e9a93b3d667dbf2f37db9f80b5eb5c86c740f2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\n\nnoncomputable def cepollaroGapRoot (d : ℕ) : ℂ :=\n  Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ))\n\nnoncomputable def cepollaroGapTau (d : ℕ) : ℂ :=\n  -Complex.exp ((Real.pi : ℂ) * Complex.I / (d : ℂ))\n\n/-- Entries of the single-qudit displacement from Eq. (II.4). -/\nnoncomputable def cepollaroGapDisplacement (d : ℕ) (a : ZMod d × ZMod d) :\n    Matrix (ZMod d) (ZMod d) ℂ :=\n  fun x y => cepollaroGapTau d ^ (a.1.val * a.2.val) *\n    (if x.val = (y.val + a.1.val) % d then cepollaroGapRoot d ^ (a.2.val * y.val) else 0)\n\nnoncomputable def cepollaroGapProduct4 {P R : Type} (A : Fin 4 → Matrix P R ℂ) :\n    Matrix (Fin 4 → P) (Fin 4 → R) ℂ :=\n  fun x y => ∏ i : Fin 4, A i (x i) (y i)\n\nnoncomputable def cepollaroGapPower4 {P R : Type} (V : Matrix P R ℂ) :\n    Matrix (Fin 4 → P) (Fin 4 → R) ℂ :=\n  cepollaroGapProduct4 (fun _ => V)\n\nnoncomputable def cepollaroGapAlt {H : Type} (D : Matrix H H ℂ) :\n    Matrix (Fin 4 → H) (Fin 4 → H) ℂ :=\n  cepollaroGapProduct4 (![D, Dᴴ, D, Dᴴ] : Fin 4 → Matrix H H ℂ)\n\n/-- The Weyl operator average in Eq. (III.4). -/\nnoncomputable def cepollaroGapQ (d : ℕ) [NeZero d] :\n    Matrix (Fin 4 → ZMod d) (Fin 4 → ZMod d) ℂ :=\n  ((d : ℂ) ^ 2)⁻¹ • (∑ a : ZMod d × ZMod d, cepollaroGapAlt (cepollaroGapDisplacement d a))\n\nnoncomputable def cepollaroGapPerm (H : Type) (σ : Equiv.Perm (Fin 4)) :\n    Matrix (Fin 4 → H) (Fin 4 → H) ℂ := by\n  classical\n  exact Equiv.Perm.permMatrix ℂ (Equiv.arrowCongr σ.symm (Equiv.refl H))\n\n/-- The normalized fourth moment in Eqs. (III.8) and (III.9). -/\nnoncomputable def cepollaroGapA4 (H : Type) [Fintype H] :\n    Matrix (Fin 4 → H) (Fin 4 → H) ℂ :=\n  (Nat.choose (Fintype.card H + 3) 4 : ℂ)⁻¹ •\n    ((24 : ℂ)⁻¹ • (∑ σ : Equiv.Perm (Fin 4), cepollaroGapPerm H σ))\n\n/-- The average extrinsic minus intrinsic linear stabilizer entropy in Eq. (III.7). -/\nnoncomputable def cepollaroGapASE {d : ℕ} [NeZero d] (V : Matrix (ZMod d) (Fin 3) ℂ) : ℂ :=\n  3 * Matrix.trace (cepollaroGapQ 3 * cepollaroGapA4 (ZMod 3)) -\n    (d : ℂ) * Matrix.trace\n      (cepollaroGapQ d * cepollaroGapPower4 V * cepollaroGapA4 (Fin 3) * (cepollaroGapPower4 V)ᴴ)\n\n/-- A qutrit admits a zero-gap isometric embedding into each single qudit of dimension 2^m, m ≥ 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m → ∃ V : Matrix (ZMod (2 ^ m)) (Fin 3) ℂ,\n    Vᴴ * V = 1 ∧ cepollaroGapASE V = 0\n",
+    "state": "preparing",
+    "target_digest": "4713fc0dd3fd5175f64c1a1673132691c0f39e873283650c6ca32a2b59c03df6"
+  },
+  "target_id": "proposition"
+}
